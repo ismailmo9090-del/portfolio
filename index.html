@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Mohd Ismail — Android Developer &amp; AI/Data Enthusiast</title>
 <meta name="description" content="Portfolio of Mohd Ismail, Android developer and Data Science / AI enthusiast." />
+<meta property="og:title" content="Mohd Ismail — Android Developer & AI/Data Enthusiast" />
+<meta property="og:description" content="B.Tech (CS – AI & ML) student. Android developer building AI-powered tools and apps." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/245652578?v=4" />
+<meta name="theme-color" content="#0F1219" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230F3B36'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='bold' font-size='26' fill='%23F2B84B' text-anchor='middle'%3EMI%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -312,9 +318,67 @@
     transition: width .25s ease;
   }
   .navlinks a:hover::after{ width: 100%; }
+
+  /* Scroll progress bar */
+  #scroll-progress{
+    position: fixed; top:0; left:0; height: 3px; width: 0%;
+    background: linear-gradient(90deg, var(--teal), var(--gold));
+    z-index: 100; transition: width .08s linear;
+  }
+
+  /* Back to top */
+  #back-to-top{
+    position: fixed; right: 22px; bottom: 22px; z-index: 90;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--panel); border: 1px solid var(--line);
+    color: var(--teal); display:flex; align-items:center; justify-content:center;
+    cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(10px);
+    transition: opacity .25s ease, transform .25s ease, border-color .2s ease;
+    font-size: 18px;
+  }
+  #back-to-top.show{ opacity: 1; pointer-events: auto; transform: translateY(0); }
+  #back-to-top:hover{ border-color: var(--teal); }
+
+  /* Status badge */
+  .status-badge{
+    display:inline-flex; align-items:center; gap: 7px;
+    font-family:'JetBrains Mono', monospace; font-size: 12px;
+    color: var(--muted); margin-bottom: 18px;
+    border: 1px solid var(--line); padding: 5px 12px; border-radius: 999px;
+    background: var(--panel);
+  }
+  .status-dot{
+    width: 7px; height: 7px; border-radius: 50%; background: #3ECF6F;
+    box-shadow: 0 0 0 0 rgba(62,207,111,0.6);
+    animation: pulse-dot 2s infinite;
+  }
+  @keyframes pulse-dot{
+    0%{ box-shadow: 0 0 0 0 rgba(62,207,111,0.55); }
+    70%{ box-shadow: 0 0 0 7px rgba(62,207,111,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(62,207,111,0); }
+  }
+
+  /* Focus callout */
+  .focus-card{
+    background: var(--panel); border:1px solid var(--line); border-left: 3px solid var(--gold);
+    border-radius: var(--radius); padding: 20px 22px;
+  }
+  .focus-card p{ margin:0; color: var(--muted); font-size: 14.5px; }
+
+  /* Resume preview */
+  .resume-preview{
+    width: 100%; height: 640px;
+    border-radius: var(--radius); border: 1px solid var(--line);
+    overflow: hidden; margin-top: 18px; background: var(--panel-2);
+  }
+  .resume-preview iframe{ width: 100%; height: 100%; border: 0; }
+  @media (max-width: 720px){
+    .resume-preview{ height: 420px; }
+  }
 </style>
 </head>
 <body>
+<div id="scroll-progress"></div>
 
 <header>
   <nav>
@@ -335,6 +399,7 @@
     <canvas id="hero-bg"></canvas>
     <div>
       <p class="eyebrow">whoami</p>
+      <div class="status-badge"><span class="status-dot"></span> Open to internships &amp; collaborations</div>
       <h1>Mohd Ismail</h1>
       <p class="lede">B.Tech (CS – AI &amp; ML) student, Android developer, and Data Science &amp; AI enthusiast — I build apps and AI-powered learning tools that turn ideas into working products.</p>
       <div class="cta-row">
@@ -415,9 +480,17 @@
     </div>
   </section>
 
+  <section id="focus">
+    <h2 class="reveal">What I'm focused on</h2>
+    <p class="section-tag reveal">// right now</p>
+    <div class="focus-card reveal">
+      <p>Strengthening AI/ML fundamentals alongside my coursework, going deeper on Android app architecture, and continuing to ship small, real projects — like the ones below.</p>
+    </div>
+  </section>
+
   <section id="resume">
     <h2 class="reveal">Resume</h2>
-    <p class="section-tag reveal">// download the one-pager</p>
+    <p class="section-tag reveal">// preview or download the one-pager</p>
     <div class="resume-card reveal">
       <div class="r-left">
         <div class="resume-icon">PDF</div>
@@ -427,6 +500,9 @@
         </div>
       </div>
       <a class="btn btn-primary" href="resume.pdf" download>Download Resume ↓</a>
+    </div>
+    <div class="resume-preview reveal">
+      <iframe src="resume.pdf" title="Mohd Ismail Resume Preview" loading="lazy"></iframe>
     </div>
   </section>
 
@@ -488,6 +564,8 @@
   </section>
 
 </main>
+
+<button id="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
 
 <footer>
   built by Mohd Ismail
@@ -576,6 +654,20 @@
     }
     if(!reduced) requestAnimationFrame(tick);
   })();
+
+  // Scroll progress bar + back-to-top
+  const progressBar = document.getElementById('scroll-progress');
+  const backToTop = document.getElementById('back-to-top');
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = pct + '%';
+    backToTop.classList.toggle('show', scrollTop > 480);
+  }, { passive: true });
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
 </script>
 
 </body>
