@@ -478,6 +478,31 @@ body::before{display:none}
   footer{padding:22px 0;font-size:.8rem}
   footer .wrap{gap:8px}
 }
+
+/* --- GitHub graph: big readable squares, scrolls inside its own box,
+   opens on the recent (green) end; month labels never overlap --- */
+:root{--gh-cell:14px;--gh-gap:3px}
+.gh-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;padding:2px 2px 10px;scrollbar-width:thin;
+  scrollbar-color:rgba(217,147,13,.45) transparent}
+.gh-scroll::-webkit-scrollbar{height:6px}
+.gh-scroll::-webkit-scrollbar-thumb{background:rgba(217,147,13,.45);border-radius:99px}
+.gh-scroll::-webkit-scrollbar-track{background:transparent}
+#ghGraph{display:grid;grid-auto-flow:column;
+  grid-template-rows:repeat(7,var(--gh-cell));gap:var(--gh-gap);
+  width:max-content;padding:6px 2px}
+#ghGraph i{width:var(--gh-cell);height:var(--gh-cell);aspect-ratio:auto;border-radius:3px}
+.gh-months{position:relative;height:18px;font-size:.74rem;margin-bottom:2px}
+.gh-months span{position:absolute;top:0;transform:none;white-space:nowrap}
+.gh-scroll img{min-width:780px;width:780px;max-width:none}
+.gh-hint{display:none}
+@media(min-width:1024px){:root{--gh-cell:16px}}
+@media(max-width:620px){
+  :root{--gh-cell:15px;--gh-gap:3px}
+  .gh-card{padding:16px 14px}
+  .gh-hint{display:block;font-family:'JetBrains Mono',monospace;font-size:.68rem;
+    color:var(--muted);margin-top:2px}
+}
 </style>
 </head>
 <body>
@@ -611,6 +636,7 @@ body::before{display:none}
             <div id="ghGraph" role="img" aria-label="Mohammad Ismail GitHub contribution graph"></div>
           </a>
         </div>
+        <div class="gh-hint">← swipe inside the box to see earlier months</div>
         <div class="gh-meta">
           <span id="ghTotal">Syncing live data from GitHub…</span><span class="gh-legend">Less <i style="background:#ebedf0"></i><i style="background:#9be9a8"></i><i style="background:#40c463"></i><i style="background:#30a14e"></i><i style="background:#216e39"></i> More</span>
           <a href="https://github.com/ismailmo9090-del" target="_blank" rel="noopener">View GitHub Profile ↗</a>
@@ -865,7 +891,9 @@ document.querySelectorAll('#navLinks a').forEach(a =>
   var box=document.getElementById('ghGraph'); if(!box) return;
   function fallback(){
     box.style.display='block';
-    box.innerHTML='<img src="https://ghchart.rshah.org/ismailmo9090-del?d='+new Date().toISOString().slice(0,10)+'" alt="GitHub contribution graph" style="width:100%">';
+    box.innerHTML='<img src="https://ghchart.rshah.org/ismailmo9090-del?d='+new Date().toISOString().slice(0,10)+'" alt="GitHub contribution graph">';
+    var sc=document.getElementById('ghScroll');
+    setTimeout(function(){ sc.scrollLeft=sc.scrollWidth; },150);
     document.getElementById('ghTotal').textContent='Live contribution graph · synced from GitHub';
   }
   fetch('https://github-contributions-api.jogruber.de/v4/ismailmo9090-del?y=last',{cache:'no-cache'})
@@ -875,7 +903,7 @@ document.querySelectorAll('#navLinks a').forEach(a =>
      var first=new Date(days[0].date+'T00:00:00');
      var pad=first.getDay();
      var cols=Math.ceil((pad+days.length)/7);
-     box.style.gridTemplateColumns='repeat('+cols+',1fr)';
+     box.style.gridTemplateColumns='repeat('+cols+',var(--gh-cell))';
      var html='';
      for(var i=0;i<pad;i++) html+='<i style="visibility:hidden"></i>';
      days.forEach(function(x){
@@ -886,14 +914,20 @@ document.querySelectorAll('#navLinks a').forEach(a =>
      box.innerHTML=html;
      // month labels positioned by week column, whole year visible at once
      var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-     var seen={}, mh='';
+     var seen={}, mh='', lastCol=-10;
      days.forEach(function(x,idx){
        var dt=new Date(x.date+'T00:00:00'); var key=dt.getFullYear()+'-'+dt.getMonth();
        var c=Math.floor((pad+idx)/7);
-       if(!seen[key] && dt.getDate()<=7){ seen[key]=1;
-         mh+='<span style="left:'+(c/cols*100)+'%">'+months[dt.getMonth()]+'</span>'; }
+       if(!seen[key] && dt.getDate()<=7 && c-lastCol>=3){ seen[key]=1; lastCol=c;
+         mh+='<span style="left:calc('+c+'*(var(--gh-cell) + var(--gh-gap)))">'+months[dt.getMonth()]+'</span>'; }
      });
-     document.getElementById('ghMonths').innerHTML=mh;
+     var monthsEl=document.getElementById('ghMonths');
+     monthsEl.style.width='calc('+cols+'*(var(--gh-cell) + var(--gh-gap)))';
+     monthsEl.innerHTML=mh;
+     // open on the recent end, where the green squares are
+     var sc=document.getElementById('ghScroll');
+     var toRecent=function(){ sc.scrollLeft=sc.scrollWidth; };
+     requestAnimationFrame(toRecent); setTimeout(toRecent,120); setTimeout(toRecent,600);
      var total=(d.total&&d.total.lastYear)||days.reduce(function(a,x){return a+x.count;},0);
      document.getElementById('ghTotal').textContent=total+' contributions in the last year · live from GitHub, auto-updates as I commit';
    }).catch(fallback);
