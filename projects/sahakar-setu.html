@@ -86,6 +86,44 @@ footer{clear:both}
 .person small{display:block;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em}
 @media(max-width:900px){.layout{grid-template-columns:1fr;gap:26px;padding-top:24px}.artcol{position:static}.artcol .art img{aspect-ratio:16/10}}
 @media(max-width:560px){.nextnav{flex-direction:column}.nextnav a{flex:none;text-align:left!important}.people{grid-template-columns:1fr 1fr}}
+
+/* --- compact mobile: small clean cards, no horizontal scroll --- */
+@media(max-width:620px){
+  html,body{overflow-x:clip}
+  .wrap{padding:0 16px}
+  nav{height:58px}
+  .logo{font-size:1rem}
+  .back{font-size:.85rem}
+  .hero{padding:28px 0 0}
+  .eyebrow{font-size:.68rem}
+  .hero h1{font-size:1.9rem;margin:9px 0 10px}
+  .hero .lead{font-size:.95rem;line-height:1.6}
+  .tag{font-size:.64rem;padding:4px 10px}
+  .layout{gap:18px;padding:18px 0 34px}
+  .layout>*{min-width:0}
+  .art{border-radius:16px}
+  .art figcaption{padding:9px 13px;font-size:.7rem}
+  .panel{padding:17px;margin-bottom:14px;border-radius:15px}
+  .panel h2{font-size:1.12rem;margin-bottom:10px}
+  .panel p{font-size:.9rem;line-height:1.58;margin-bottom:10px}
+  .panel li{font-size:.9rem;line-height:1.55;padding:7px 0 7px 20px}
+  .steps li{padding-left:38px}
+  .steps li::before{width:24px;height:24px;font-size:.72rem;top:7px}
+  .fact{padding:9px 0;font-size:.86rem;gap:12px}
+  .fact span{min-width:0;overflow-wrap:anywhere}
+  .tech{gap:6px}
+  .tech span{font-size:.72rem;padding:3px 9px}
+  .people{gap:8px}
+  .person{padding:9px 10px;gap:8px;border-radius:12px;min-width:0}
+  .person .ava{width:32px;height:32px;font-size:.74rem}
+  .person b{font-size:.82rem;overflow-wrap:anywhere}
+  .btn{padding:10px 18px;font-size:.88rem}
+  .note{font-size:.76rem}
+  .nextnav{gap:10px;padding:20px 0 36px}
+  .nextnav a{padding:13px 15px;font-size:.9rem;border-radius:13px}
+  footer{padding:22px 0;font-size:.8rem}
+  footer .wrap{gap:8px}
+}
 </style>
 </head>
 <body>
