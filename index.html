@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mohammad Ismail — Full-Stack, Android & AI Developer</title>
+<title>Mohammad Ismail — AI Engineer & Full-Stack Developer</title>
 <meta name="description" content="Mohammad Ismail is a BTech CSE (AI & ML) student from Lucknow building complete products: JagMind, Mind Bridge, Vidyarc, Mera Wakeel AI and more.">
 <link rel="icon" href="https://github.com/ismailmo9090-del.png?size=200">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -309,6 +309,51 @@ h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif;letter-spacing:-.015em}
  border:1px solid rgba(94,234,212,.3);background:rgba(94,234,212,.07);padding:6px 12px;border-radius:999px}
 .ide-status .ok{display:inline-block;width:7px;height:7px;border-radius:50%;background:#28c840;margin-right:6px}
 @media(max-width:900px){.ide-body{grid-template-columns:1fr;gap:28px;padding:30px 24px 34px}.ide-lang{display:none}}
+
+/* --- v5: AI-engineer feel + full-year live graph --- */
+#neural{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.logo{font-family:'JetBrains Mono',monospace;font-size:1.08rem}
+.logo::after{content:"▋";color:var(--orange);margin-left:3px;animation:blink 1.1s steps(1) infinite}
+.eyebrow{color:#b45309}
+.eyebrow::before{content:"";display:inline-block;width:22px;height:2px;background:linear-gradient(90deg,#f59e0b,transparent);vertical-align:middle;margin-right:10px}
+.sec-head h2::after{content:"";display:block;width:72px;height:4px;border-radius:99px;margin-top:16px;background:linear-gradient(90deg,#f59e0b,#fcd34d,transparent)}
+.role{color:#9a5b06}
+.ai-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.ai-chips span{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:600;color:#7c4a03;background:rgba(255,247,232,.9);border:1px solid #f3d9a4;padding:5px 11px;border-radius:7px;box-shadow:inset 0 1px 0 #fff}
+.ai-chips span::before{content:"◆ ";color:#ea7c0a;font-size:.6rem}
+.terminal{margin-top:26px;max-width:540px;background:linear-gradient(160deg,#101f33,#0d2a33 140%);border:1px solid rgba(94,234,212,.25);border-radius:13px;padding:14px 18px;font-family:'JetBrains Mono',monospace;font-size:.83rem;color:#c9d8e8;box-shadow:0 18px 38px rgba(11,22,38,.28),inset 0 1px 0 rgba(255,255,255,.1)}
+.terminal .tbar{display:flex;gap:7px;margin-bottom:10px}
+.terminal .tbar i{width:10px;height:10px;border-radius:50%}
+.terminal .tbar i:nth-child(1){background:#ff5f57}.terminal .tbar i:nth-child(2){background:#febc2e}.terminal .tbar i:nth-child(3){background:#28c840}
+.terminal .prompt{color:#5eead4}
+.terminal .cmd{color:#f2c879}
+#typed{color:#e6edf3}
+.tcaret{display:inline-block;width:8px;height:1em;background:#5eead4;vertical-align:text-bottom;margin-left:3px;animation:blink 1s steps(1) infinite}
+.stat .bar{display:block;height:5px;border-radius:99px;background:#f3e5c8;margin-top:14px;overflow:hidden}
+.stat .bar i{display:block;height:100%;width:var(--w,60%);border-radius:99px;background:linear-gradient(90deg,#f59e0b,#fcd34d)}
+.stat span{font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:600;color:var(--navy2)}
+.skill-group{background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(255,247,232,.55));border:1px solid #f1e3c8;border-radius:16px;padding:22px 22px 18px;box-shadow:0 10px 26px rgba(18,38,63,.06),inset 0 1px 0 #fff;transition:.3s}
+.skill-group:hover{transform:translateY(-4px);border-color:#f5b94b;box-shadow:0 18px 36px rgba(245,158,11,.2)}
+.skill-group h3{font-family:'JetBrains Mono',monospace;font-size:.92rem;color:var(--navy)}
+.skill-group h3::before{content:"▸ ";color:#ea7c0a}
+.chip{border-radius:8px;background:#fffdf8}
+.chip::before{content:"#";color:#d9930d;font-weight:700}
+.featured{counter-reset:proj}
+.pcard{counter-increment:proj}
+.pcard::after{content:"0" counter(proj);position:absolute;top:22px;right:26px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.5rem;color:rgba(217,147,13,.22)}
+.tech span{border-radius:7px}
+.tech span::before{content:"#";color:#d9930d}
+.mcard h4{font-family:'Space Grotesk',sans-serif}
+.gh-live{display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;color:#166534;background:#dcfce7;border:1px solid #86efac;padding:4px 11px;border-radius:999px;vertical-align:middle;margin-left:10px}
+.gh-live i{width:7px;height:7px;border-radius:50%;background:#22c55e;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
+.gh-scroll{overflow-x:visible}
+#ghGraph{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:2.5px;width:100%}
+#ghGraph i{width:100%;height:auto;aspect-ratio:1;border-radius:2.5px}
+.gh-months{position:relative;width:100%;height:16px;display:block}
+.gh-months span{position:absolute;transform:translateX(-2px)}
+@media(max-width:620px){#ghGraph{gap:1.6px}.gh-card{padding:16px}.terminal{font-size:.76rem}.pcard::after{display:none}}
 </style>
 </head>
 <body>
@@ -335,13 +380,14 @@ h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif;letter-spacing:-.015em}
 <main id="top">
 
   <!-- HERO -->
-  <div class="hero">
+  <div class="hero"><canvas id="neural" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <span class="eyebrow">Hello, I am</span>
+          <span class="eyebrow">$ whoami — hello, I am</span>
           <h1>Mohammad <span class="accent">Ismail</span></h1>
-          <div class="role">Full-Stack, Android &amp; AI Developer · Founder, Vidyarc</div>
+          <div class="role">AI Engineer · Full-Stack &amp; Android Developer · Founder, Vidyarc</div>
+          <div class="ai-chips"><span>AI Agents</span><span>RAG</span><span>LLM Apps</span><span>Machine Learning</span><span>Android</span></div>
           <p class="lead">BTech CSE (AI &amp; ML) student from Lucknow who ships complete products, not tutorial clones — an AI mind server for agents, an AI classroom platform, a bilingual legal assistant, and Android apps people actually use.</p>
           <div class="hero-cta">
             <a class="btn" href="#projects">View My Work</a>
@@ -352,6 +398,10 @@ h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif;letter-spacing:-.015em}
             <a class="soc" href="https://www.linkedin.com/in/mohd-ismail-287a21386" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
             <a class="soc" href="mailto:ismailmo9090@gmail.com" aria-label="Email" title="Email"><svg class="mail-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7.5l9 6.5 9-6.5"/></svg></a>
           </div>
+          <div class="terminal" aria-hidden="true">
+            <div class="tbar"><i></i><i></i><i></i></div>
+            <div><span class="prompt">ismail@ai:~$</span> <span class="cmd">train</span> <span id="typed"></span><span class="tcaret"></span></div>
+          </div>
         </div>
         <div class="photo-wrap reveal">
           <div class="photo-frame">
@@ -361,10 +411,10 @@ h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif;letter-spacing:-.015em}
         </div>
       </div>
       <div class="stats">
-        <div class="stat reveal"><b>27</b><span>GitHub repositories</span><small>Public and private work, updated through the year</small></div>
-        <div class="stat reveal"><b>19<em>+</em></b><span>Projects built</span><small>Web, Android and AI products shipped end to end</small></div>
-        <div class="stat reveal"><b>24</b><span>Skills on LinkedIn</span><small>Full-stack, Android and AI/ML toolkit</small></div>
-        <div class="stat reveal"><b>3</b><span>Flagship AI projects</span><small>JagMind, Mind Bridge and Vidyarc</small></div>
+        <div class="stat reveal"><b>27</b><span>GitHub repositories</span><small>Public and private work, updated through the year</small><i class="bar"><i style="--w:88%"></i></i></div>
+        <div class="stat reveal"><b>19<em>+</em></b><span>Projects built</span><small>Web, Android and AI products shipped end to end</small><i class="bar"><i style="--w:76%"></i></i></div>
+        <div class="stat reveal"><b>24</b><span>Skills on LinkedIn</span><small>Full-stack, Android and AI/ML toolkit</small><i class="bar"><i style="--w:82%"></i></i></div>
+        <div class="stat reveal"><b>3</b><span>Flagship AI projects</span><small>JagMind, Mind Bridge and Vidyarc</small><i class="bar"><i style="--w:64%"></i></i></div>
       </div>
     </div>
   </div>
@@ -373,7 +423,7 @@ h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif;letter-spacing:-.015em}
   <section id="about">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow">About Me</span>
+        <span class="eyebrow">// about_me</span>
         <h2>I build things that think, teach and help</h2>
       </div>
       <div class="about-grid">
@@ -397,23 +447,23 @@ h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif;letter-spacing:-.015em}
   <section id="skills" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow">Skills</span>
+        <span class="eyebrow">// skills.stack</span>
         <h2>Tools I build with</h2>
       </div>
       <div class="about-grid">
         <div>
-          <div class="skill-group reveal"><h3>Languages</h3>
+          <div class="skill-group reveal"><h3>model.languages</h3>
             <div class="chips"><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">Kotlin</span><span class="chip">C</span><span class="chip">HTML</span><span class="chip">CSS</span></div>
           </div>
-          <div class="skill-group reveal"><h3>Frontend</h3>
+          <div class="skill-group reveal"><h3>model.frontend</h3>
             <div class="chips"><span class="chip">React</span><span class="chip">Vite</span><span class="chip">Tailwind CSS</span><span class="chip">Responsive Design</span><span class="chip">PWA</span><span class="chip">Three.js</span></div>
           </div>
         </div>
         <div>
-          <div class="skill-group reveal"><h3>Backend &amp; Databases</h3>
+          <div class="skill-group reveal"><h3>model.backend</h3>
             <div class="chips"><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">FastAPI</span><span class="chip">Supabase</span><span class="chip">PostgreSQL</span><span class="chip">pgvector</span><span class="chip">REST APIs</span></div>
           </div>
-          <div class="skill-group reveal"><h3>Android &amp; AI</h3>
+          <div class="skill-group reveal"><h3>model.android_ai</h3>
             <div class="chips"><span class="chip">Jetpack Compose</span><span class="chip">Android Studio</span><span class="chip">AI API Integration</span><span class="chip">RAG</span><span class="chip">Machine Learning</span><span class="chip">Git &amp; GitHub</span><span class="chip">Electron.js</span></div>
           </div>
         </div>
@@ -425,9 +475,9 @@ h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif;letter-spacing:-.015em}
   <section id="github" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow">GitHub Activity</span>
-        <h2>A year of building, day by day</h2>
-        <p>My live GitHub contribution calendar — it updates automatically as I commit, exactly as it appears on my GitHub profile.</p>
+        <span class="eyebrow">// github.activity</span>
+        <h2>A year of building, day by day<span class="gh-live"><i></i>LIVE SYNC</span></h2>
+        <p>My live GitHub contribution calendar, pulled straight from my GitHub profile every time this page loads — commit today, and the green squares update here automatically. No manual edits, ever.</p>
       </div>
       <div class="gh-card reveal">
         <div class="gh-scroll" id="ghScroll">
@@ -437,7 +487,7 @@ h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif;letter-spacing:-.015em}
           </a>
         </div>
         <div class="gh-meta">
-          <span id="ghTotal">Live contribution graph · real GitHub data, recent months first</span><span class="gh-legend">Less <i style="background:#ebedf0"></i><i style="background:#9be9a8"></i><i style="background:#40c463"></i><i style="background:#30a14e"></i><i style="background:#216e39"></i> More</span>
+          <span id="ghTotal">Syncing live data from GitHub…</span><span class="gh-legend">Less <i style="background:#ebedf0"></i><i style="background:#9be9a8"></i><i style="background:#40c463"></i><i style="background:#30a14e"></i><i style="background:#216e39"></i> More</span>
           <a href="https://github.com/ismailmo9090-del" target="_blank" rel="noopener">View GitHub Profile ↗</a>
         </div>
       </div>
@@ -448,7 +498,7 @@ h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif;letter-spacing:-.015em}
   <section id="projects">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow">Featured Work</span>
+        <span class="eyebrow">// featured_work</span>
         <h2>Big projects, real problems</h2>
         <p>The products I am most proud of — designed, built and iterated end to end.</p>
       </div>
@@ -531,7 +581,7 @@ h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif;letter-spacing:-.015em}
             <div class="cl"><span class="ln">10</span><span class="ind2"><span class="kw">return</span> <span class="str">"theory in class, truth in shipped code"</span><span class="caret"></span></span></div>
           </div>
           <aside class="ide-side">
-            <span class="eyebrow">Education</span>
+            <span class="eyebrow">// education</span>
             <h2>Learning by building</h2>
             <p>Formal study in computer science and machine learning, paired with shipping a new product every few weeks. The classroom gives me the theory; the projects teach me what actually works.</p>
             <div class="ide-status"><span><i class="ok"></i> status: building</span><span>graduating: 2029</span><span>focus: AI / ML</span></div>
@@ -545,7 +595,7 @@ h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif;letter-spacing:-.015em}
   <section id="contact" style="padding-top:0">
     <div class="wrap">
       <div class="contact-box reveal">
-        <span class="eyebrow">Contact</span>
+        <span class="eyebrow">// contact --open-to-internships</span>
         <h2>Let's build something useful</h2>
         <p>I am open to Software, Full-Stack, Android and AI/ML internship opportunities, and to interesting collaborations. The fastest way to reach me is email.</p>
         <div class="contact-links">
@@ -614,34 +664,80 @@ document.querySelectorAll('#navLinks a').forEach(a =>
 </script>
 
 <script>
-// Real GitHub contribution data, rendered like GitHub; recent months shown first
+// Live GitHub contribution graph: data is fetched fresh from GitHub's public
+// contribution calendar (via the jogruber mirror API, CORS-enabled) on every
+// page load, so new commits appear here automatically with no code changes.
 (function(){
   var box=document.getElementById('ghGraph'); if(!box) return;
-  function fallback(){ box.innerHTML='<img src="https://ghchart.rshah.org/ismailmo9090-del" alt="GitHub contribution graph" style="min-width:720px;width:100%">'; }
-  fetch('https://github-contributions-api.jogruber.de/v4/ismailmo9090-del?y=last')
+  function fallback(){
+    box.style.display='block';
+    box.innerHTML='<img src="https://ghchart.rshah.org/ismailmo9090-del?d='+new Date().toISOString().slice(0,10)+'" alt="GitHub contribution graph" style="width:100%">';
+    document.getElementById('ghTotal').textContent='Live contribution graph · synced from GitHub';
+  }
+  fetch('https://github-contributions-api.jogruber.de/v4/ismailmo9090-del?y=last',{cache:'no-cache'})
    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
    .then(function(d){
      var days=d.contributions||[]; if(!days.length) throw 0;
      var first=new Date(days[0].date+'T00:00:00');
      var pad=first.getDay();
+     var cols=Math.ceil((pad+days.length)/7);
+     box.style.gridTemplateColumns='repeat('+cols+',1fr)';
      var html='';
      for(var i=0;i<pad;i++) html+='<i style="visibility:hidden"></i>';
-     days.forEach(function(x){ html+='<i data-l="'+x.level+'" title="'+x.count+' contributions on '+x.date+'"></i>'; });
+     days.forEach(function(x){
+       var dt=new Date(x.date+'T00:00:00');
+       var label=dt.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+       html+='<i data-l="'+x.level+'" title="'+x.count+' contribution'+(x.count===1?'':'s')+' on '+label+'"></i>';
+     });
      box.innerHTML=html;
-     // month labels aligned to week columns (16px per column)
+     // month labels positioned by week column, whole year visible at once
      var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-     var seen={}, mh='', col=0;
+     var seen={}, mh='';
      days.forEach(function(x,idx){
        var dt=new Date(x.date+'T00:00:00'); var key=dt.getFullYear()+'-'+dt.getMonth();
        var c=Math.floor((pad+idx)/7);
-       if(!seen[key] && dt.getDate()<=7){ seen[key]=1; mh+='<span style="margin-left:'+((c-col)*16)+'px">'+months[dt.getMonth()]+'</span>'; col=c+ (months[dt.getMonth()].length*0.55); }
+       if(!seen[key] && dt.getDate()<=7){ seen[key]=1;
+         mh+='<span style="left:'+(c/cols*100)+'%">'+months[dt.getMonth()]+'</span>'; }
      });
      document.getElementById('ghMonths').innerHTML=mh;
      var total=(d.total&&d.total.lastYear)||days.reduce(function(a,x){return a+x.count;},0);
-     document.getElementById('ghTotal').textContent=total+' contributions in the last year · real GitHub data, recent months first';
-     var sc=document.getElementById('ghScroll');
-     requestAnimationFrame(function(){ sc.scrollLeft=sc.scrollWidth; }); // recent (right) side first
+     document.getElementById('ghTotal').textContent=total+' contributions in the last year · live from GitHub, auto-updates as I commit';
    }).catch(fallback);
+})();
+
+// typing terminal + neural-network hero background
+(function(){
+  var el=document.getElementById('typed');
+  var lines=['--model jagmind --goal "agents that think"','--stack react,python,kotlin --ship daily','--data curiosity --epochs infinity','--deploy vidyarc --learners first'];
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(el){ if(reduced){ el.textContent=lines[0]; }
+    else{ var li=0,ci=0,del=false;
+      (function tick(){ var s=lines[li];
+        el.textContent=s.slice(0,ci);
+        if(!del){ ci++; if(ci>s.length){ del=true; return setTimeout(tick,1700);} }
+        else{ ci--; if(ci===0){ del=false; li=(li+1)%lines.length; } }
+        setTimeout(tick,del?22:52);
+      })();
+    } }
+  var cv=document.getElementById('neural'); if(!cv||reduced) return;
+  var ctx=cv.getContext('2d'),W,H,nodes=[];
+  function size(){ W=cv.width=cv.offsetWidth; H=cv.height=cv.offsetHeight;
+    var n=Math.min(64,Math.floor(W/18));
+    nodes=Array.from({length:n},function(){return{x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.32,vy:(Math.random()-.5)*.32,r:Math.random()*1.8+1};});
+  }
+  size(); addEventListener('resize',size);
+  (function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<nodes.length;i++){ var a=nodes[i];
+      a.x+=a.vx; a.y+=a.vy;
+      if(a.x<0||a.x>W)a.vx*=-1; if(a.y<0||a.y>H)a.vy*=-1;
+      for(var j=i+1;j<nodes.length;j++){ var b=nodes[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
+        if(d<130*130){ ctx.strokeStyle='rgba(217,147,13,'+(0.16*(1-d/16900))+')'; ctx.lineWidth=1;
+          ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); } }
+      ctx.fillStyle='rgba(18,38,63,.4)'; ctx.beginPath(); ctx.arc(a.x,a.y,a.r,0,7); ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  })();
 })();
 </script>
 </body>
