@@ -358,9 +358,16 @@ h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif;letter-spacing:-.015em}
 /* --- v6: mature glow + mouse neural network --- */
 body::before{display:none}
 :root{--shadow:0 6px 22px rgba(18,38,63,.07)}
-#mouseNeural{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+/* v8: neural network lives in the BACKGROUND only — behind every card and
+   text (main/footer are z-index:1, header z-index:50). Dim + dense. */
+#mouseNeural{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .hero::before{opacity:.4}
-#neural{opacity:.34}
+#neural{opacity:.07}
+/* let the dim background network show through section gaps, never over cards */
+#projects{background:rgba(255,255,255,.55)}
+.stat{background:linear-gradient(150deg,rgba(255,255,255,.96),rgba(255,248,235,.94))}
+.skill-group{background:linear-gradient(150deg,rgba(255,255,255,.96),rgba(255,248,235,.94))}
+.gh-card{background:linear-gradient(150deg,rgba(255,255,255,.97),rgba(255,248,235,.95))}
 .btn{box-shadow:0 4px 14px rgba(234,124,10,.18),inset 0 1px 0 rgba(255,255,255,.35)}
 .btn:hover{box-shadow:0 8px 20px rgba(234,124,10,.24),inset 0 1px 0 rgba(255,255,255,.4);transform:translateY(-2px)}
 .btn.ghost{box-shadow:0 3px 10px rgba(234,124,10,.10),inset 0 1px 0 #fff}
@@ -686,22 +693,24 @@ document.getElementById('menuBtn').addEventListener('click', () =>
 document.querySelectorAll('.reveal').forEach((el,i)=>{ el.style.setProperty('--d', ((i%4)*0.08)+'s'); });
 const prog=document.getElementById('progress');
 addEventListener('scroll',()=>{ const h=document.documentElement; const max=h.scrollHeight-h.clientHeight; prog.style.width=(max>0?(h.scrollTop/max*100):0)+'%'; },{passive:true});
-// neural network overlay: follows mouse/finger on every section, and keeps
-// a gentle animated network alive when idle so it is visible on load too.
+// neural network BACKGROUND (z-index:0, behind all cards/text): dense + dim,
+// follows mouse/finger softly, gentle idle drift. Never over content.
 (function(){
   var cv=document.getElementById('mouseNeural'); if(!cv) return;
   var ctx=cv.getContext('2d'),W=0,H=0,nodes=[],running=true;
   var pointer={x:-9999,y:-9999,last:0};
+  var LINK=118, LINK2=118*118, PRAD=170, PRAD2=170*170;
   function size(){
     var dpr=Math.min(2,window.devicePixelRatio||1);
     W=innerWidth; H=innerHeight;
+    LINK=W<640?86:118; LINK2=LINK*LINK; PRAD=W<640?140:170; PRAD2=PRAD*PRAD;
     cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    var n=W<640?44:Math.min(96,Math.max(68,Math.floor(W*H/14000)));
+    var n=W<640?90:Math.min(175,Math.max(120,Math.floor(W*H/6500)));
     nodes=Array.from({length:n},function(){return{
       x:Math.random()*W,y:Math.random()*H,
-      vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,
-      r:Math.random()*1.4+1.7,teal:Math.random()<.45};});
+      vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,
+      r:Math.random()*1.1+1.1,teal:Math.random()<.45};});
   }
   size();
   var rz; addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(size,150);});
@@ -729,27 +738,28 @@ addEventListener('scroll',()=>{ const h=document.documentElement; const max=h.sc
       if(a.y<0||a.y>H)a.vy*=-1;
       // node-to-node links
       for(var j=i+1;j<nodes.length;j++){ var b=nodes[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
-        if(d<155*155){
-          ctx.strokeStyle='rgba(18,63,86,'+(0.36*(1-d/24025))+')';
-          ctx.lineWidth=1.1;
+        if(d<LINK2){
+          ctx.strokeStyle='rgba(18,63,86,'+(0.07*(1-d/LINK2))+')';
+          ctx.lineWidth=1;
           ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
         } }
       // node-to-pointer links (the clear neural burst around the cursor)
       var mdx=a.x-fx,mdy=a.y-fy,md=mdx*mdx+mdy*mdy;
-      if(md<225*225){
-        var ma=0.80*(1-md/50625);
+      if(md<PRAD2){
+        var ma=0.13*(1-md/PRAD2);
         ctx.strokeStyle='rgba(13,148,136,'+ma+')';
-        ctx.lineWidth=1.5;
+        ctx.lineWidth=1.1;
         ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(fx,fy); ctx.stroke();
       }
-      ctx.fillStyle=a.teal?'rgba(13,148,136,.78)':'rgba(18,38,63,.62)';
+      var boost=md<PRAD2?0.14*(1-md/PRAD2):0;
+      ctx.fillStyle=a.teal?'rgba(13,148,136,'+(0.20+boost)+')':'rgba(18,38,63,'+(0.16+boost)+')';
       ctx.beginPath(); ctx.arc(a.x,a.y,a.r,0,7); ctx.fill();
     }
-    // focal node ring
-    ctx.strokeStyle='rgba(13,148,136,.75)'; ctx.lineWidth=1.6;
-    ctx.beginPath(); ctx.arc(fx,fy,6,0,7); ctx.stroke();
-    ctx.fillStyle='rgba(13,148,136,.9)';
-    ctx.beginPath(); ctx.arc(fx,fy,2.4,0,7); ctx.fill();
+    // focal point: just a faint dot, no spider-web ring
+    if(active){
+      ctx.fillStyle='rgba(13,148,136,.22)';
+      ctx.beginPath(); ctx.arc(fx,fy,2,0,7); ctx.fill();
+    }
     requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
@@ -821,7 +831,7 @@ document.querySelectorAll('#navLinks a').forEach(a =>
   var cv=document.getElementById('neural'); if(!cv||reduced) return;
   var ctx=cv.getContext('2d'),W,H,nodes=[];
   function size(){ W=cv.width=cv.offsetWidth; H=cv.height=cv.offsetHeight;
-    var n=Math.min(64,Math.floor(W/18));
+    var n=Math.min(110,Math.floor(W/12));
     nodes=Array.from({length:n},function(){return{x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.32,vy:(Math.random()-.5)*.32,r:Math.random()*1.8+1};});
   }
   size(); addEventListener('resize',size);
@@ -831,9 +841,9 @@ document.querySelectorAll('#navLinks a').forEach(a =>
       a.x+=a.vx; a.y+=a.vy;
       if(a.x<0||a.x>W)a.vx*=-1; if(a.y<0||a.y>H)a.vy*=-1;
       for(var j=i+1;j<nodes.length;j++){ var b=nodes[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
-        if(d<130*130){ ctx.strokeStyle='rgba(18,63,86,'+(0.11*(1-d/16900))+')'; ctx.lineWidth=1;
+        if(d<110*110){ ctx.strokeStyle='rgba(18,63,86,'+(0.07*(1-d/12100))+')'; ctx.lineWidth=1;
           ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); } }
-      ctx.fillStyle='rgba(18,38,63,.4)'; ctx.beginPath(); ctx.arc(a.x,a.y,a.r,0,7); ctx.fill();
+      ctx.fillStyle='rgba(18,38,63,.26)'; ctx.beginPath(); ctx.arc(a.x,a.y,a.r,0,7); ctx.fill();
     }
     requestAnimationFrame(draw);
   })();
